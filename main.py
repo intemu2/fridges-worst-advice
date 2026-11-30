@@ -30,6 +30,8 @@ def problems(text):
         found.append("line is empty or only whitespace")
     if "\n" in text or "\r" in text:
         found.append("line contains a newline")
+    if any(ord(ch) < 32 for ch in text):
+        found.append("line contains a control character")
     if len(text) < MIN_CHARS:
         found.append("line is shorter than 1 character")
     if len(text) > MAX_CHARS:
